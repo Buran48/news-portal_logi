@@ -1,0 +1,22 @@
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+{% block title %}
+{{ one_article.title|hide_forbidden }}
+{% endblock title %}
+
+{% block content %}
+    <h1>{{ one_article.title|hide_forbidden }}</h1>
+
+    <p><strong>дата добавления:</strong> {{ one_article.created_at|date:'d.m.Y' }}</p>
+    <p><strong>автор:</strong> {{ one_article.author.user.username }}</p>
+
+    <hr>
+
+    <div>
+        {{ one_article.content|hide_forbidden|linebreaks }}
+    </div>
+
+    <a href="{% url 'articles_list' %}" class="back-link">назад</a>
+{% endblock content %}

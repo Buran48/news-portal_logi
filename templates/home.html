@@ -1,0 +1,36 @@
+{% extends 'flatpages/default.html' %}
+
+{% load custom_tags %}
+
+{% block title %}
+главная страница
+{% endblock %}
+
+{% block content %}
+<h1>новостной портал</h1>
+
+<p>здравствуй путник</p>
+
+<p>ссылки:</p>
+<ul>
+    <li><a href="/news/">новости</a></li>
+    <li><a href="/articles/">статьи</a></li>
+    <li><a href="/news/search/">поиск</a></li>
+</ul>
+
+<p>сегодня: {% current_time '%d.%m.%Y' %}</p>
+
+<p>главная страница закэширована на 1 минуту</p>
+
+{% if user.is_authenticated %}
+    <p>вход: {{ user.username }}</p>
+    {% if not user.groups.filter.name == 'authors' %}
+        <p><a href="/accounts/upgrade/">стать автором</a></p>
+    {% endif %}
+{% else %}
+    <p>
+        <a href="/accounts/login/">войти</a> |
+        <a href="/accounts/signup/">зарегистрироваться</a>
+    </p>
+{% endif %}
+{% endblock %}

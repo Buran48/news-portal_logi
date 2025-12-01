@@ -1,0 +1,22 @@
+{% extends 'flatpages/default.html' %}
+
+{% load custom_filters %}
+
+{% block title %}
+{{ one_news.title|hide_forbidden }}
+{% endblock title %}
+
+{% block content %}
+    <h1>{{ one_news.title|hide_forbidden }}</h1>
+
+    <p><strong>дата добавления:</strong> {{ one_news.created_at|date:'d.m.Y' }}</p>
+    <p><strong>автор:</strong> {{ one_news.author.user.username }}</p>
+
+    <hr>
+
+    <div>
+         {{ one_news.content|hide_forbidden|linebreaks }}
+    </div>
+
+    <a href="{% url 'news_list' %}" class="back-link">назад</a>
+{% endblock content %}
